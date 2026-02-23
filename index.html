@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Barno Messenger</title>
+<style>
+body {
+  font-family: Arial;
+  background: #f2f2f2;
+  margin: 0;
+}
+
+.header {
+  background: #4CAF50;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+.container {
+  display: flex;
+  height: 90vh;
+}
+
+.users {
+  width: 30%;
+  background: white;
+  padding: 10px;
+  border-right: 2px solid #ddd;
+}
+
+.chat {
+  width: 70%;
+  padding: 10px;
+}
+
+.user {
+  padding: 8px;
+  background: #eee;
+  margin: 5px 0;
+  cursor: pointer;
+}
+
+.admin {
+  background: gold;
+  font-weight: bold;
+}
+
+.message-box {
+  height: 70%;
+  background: white;
+  padding: 10px;
+  overflow-y: scroll;
+  border: 1px solid #ccc;
+}
+
+input, button {
+  padding: 8px;
+  margin-top: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h2>Barno Messenger</h2>
+  <p>Admin: Barno Sikder (Student)</p>
+</div>
+
+<div class="container">
+
+  <div class="users">
+    <h3>Users</h3>
+    <div class="user admin">👑 Barno (Admin)</div>
+    <div id="userList"></div>
+    <input type="text" id="newUser" placeholder="Add User Name">
+    <button onclick="addUser()">Add User</button>
+  </div>
+
+  <div class="chat">
+    <h3>Chat</h3>
+    <div class="message-box" id="messages"></div>
+    <input type="text" id="username" placeholder="Your Name">
+    <input type="text" id="messageInput" placeholder="Type Message">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+</div>
+
+<script>
+let users = [];
+
+function addUser() {
+  let name = document.getElementById("newUser").value;
+  if(name !== "") {
+    users.push(name);
+    let div = document.createElement("div");
+    div.className = "user";
+    div.innerText = name;
+    document.getElementById("userList").appendChild(div);
+    document.getElementById("newUser").value = "";
+  }
+}
+
+function sendMessage() {
+  let username = document.getElementById("username").value;
+  let message = document.getElementById("messageInput").value;
+
+  if(username !== "" && message !== "") {
+    let msgBox = document.getElementById("messages");
+    let newMsg = document.createElement("p");
+    newMsg.innerHTML = "<b>" + username + ":</b> " + message;
+    msgBox.appendChild(newMsg);
+    document.getElementById("messageInput").value = "";
+  }
+}
+</script>
+
+</body>
+</html><!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <link rel="stylesheet" href="styles/style.css"/>
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Hello, World!
+  </h1>
+</body>
+</html>
